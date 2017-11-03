@@ -6,8 +6,8 @@ First time login flow
    - center says "you have no upcoming munches. tap this button to get matched!"
 - Food preferences
 - Spontaneity (when do you want to munch)
-- Availability
 – Budget
+- Availability
 - Login
 - Email verification
 - Upcoming munch (location, date, time, phone numbers)
