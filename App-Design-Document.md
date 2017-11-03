@@ -57,6 +57,8 @@ Main screens
 
 # MODELS
 
+Swift
+
 - User
    - user_id
    - name
@@ -78,6 +80,12 @@ Main screens
    - user_id
    - budget
    - time_of_request
+
+Additional Firebase trees (potentially)
+
+- OutgoingRequestTimeslots
+   - timeslot
+      - user_id: bool (if they're available during that time)
 
 # HELPERS
 
