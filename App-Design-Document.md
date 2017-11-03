@@ -60,18 +60,51 @@ Main screens
 Swift
 
 - User
-   - user_id
+   - userId
    - name
    - email
    - phone
-   - food_preferences (array)
-   - time_availability (array of time periods)
-   - day, start time, end time
-   - past_munches (array of names, user_ids)
-   - current_munch: munch_id (or null)
+   - foodPreferences (array of FoodPreferences)
+   - timeAvailability (array of TimePeriods)
+   - pastMunches (array of names, user_ids)
+   - currentMunch
+- TimePeriod (struct)
+   - startDate
+   - duration (or endDate)
+- FoodPreference (enum)
 - Munch
+   - munchId
+   - users (array of Users)
+   - date
+   - location
+   - status (MunchStatus)
+   - MunchStatus (enum) - scheduled, completed, cancelled
+- OutgoingRequest
+   - requestId
+   - user
+   - budget (Budget)
+   - timeOfRequest
+   - Budget (enum)
+
+Firebase structure
+
+- users
+   - user_id
+      - name: string
+      - email: string
+      - phone: string
+      - food_preferences
+         - food_type: bool
+      - time_availability
+         - time_slot: bool
+      - past_munches
+         - munch_id
+            - user_id: bool
+      - current_munch: munch_id
+- munches
    - munch_id
-   - users (array of user_ids)
+   - users
+      - user_id: bool
    - date/time
    - location
    - status (scheduled, completed, cancelled)
@@ -80,12 +113,9 @@ Swift
    - user_id
    - budget
    - time_of_request
-
-Additional Firebase trees (potentially)
-
 - OutgoingRequestTimeslots
    - timeslot
-      - user_id: bool (if they're available during that time)
+      - user_id: bool (if they're available during that time or not)
 
 # HELPERS
 
