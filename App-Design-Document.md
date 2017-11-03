@@ -1,92 +1,108 @@
-#SCREENS
+# SCREENS
+
 First time login flow
-No upcoming munch screen (in tab bar controller)
-center says "you have no upcoming munches. tap this button to get matched!"
-Food preferences
-Spontaneity (when do you want to munch)
-Availability
-Budget
-Login
-Email verification
-Upcoming munch (location, date, time, phone numbers)
-Please wait to get matched (in tab bar controller)
+
+- No upcoming munch screen (in tab bar controller)
+   - center says "you have no upcoming munches. tap this button to get matched!"
+- Food preferences
+- Spontaneity (when do you want to munch)
+- Availability
+– Budget
+- Login
+- Email verification
+- Upcoming munch (location, date, time, phone numbers)
+- Please wait to get matched (in tab bar controller)
+
 After first time login
-Munch feed (display munches of other people and their pics)
-Munch history
-Past munch detail screen (name of who you munched with, photo, etc._
-Current munch (reveal munch mates, option to take picture, post, share on fb, etc)
 
-#VIEW CONTROLLERS
+- Munch feed (display munches of other people and their pics)
+- Munch history
+- Past munch detail screen (name of who you munched with, photo, etc._
+- Current munch (reveal munch mates, option to take picture, post, share on fb, etc)
+
+# VIEW CONTROLLERS
+
 Login flow
-LoginVC - 6
-enter stanford email, phone number, name, photo (optional, if omitted use an avatar)
-EmailVerficationVC - 7
+
+- LoginVC - 6
+   - enter stanford email, phone number, name, photo (optional, if omitted use an avatar)
+- EmailVerficationVC - 7
+
 Settings
-SettingsOverviewVC
-profile, preferences, etc
-FoodPreferencesVC - 2
-entry of food preferences
-AvailabilityVC - 4
-time slots when available
-Display every time a new munch is requested
-SpontaneityVC - 3
-ie munch now or schedule?
-BudgetVC - 5
+
+- SettingsOverviewVC
+   - profile, preferences, etc
+- FoodPreferencesVC - 2
+   - entry of food preferences
+- AvailabilityVC - 4
+   - time slots when available
+- Display every time a new munch is requested
+- SpontaneityVC - 3
+   - ie munch now or schedule?
+- BudgetVC - 5
+
 Main screens
-MunchTabBarController
-CurrentMunchVC (center) - 1, 8, 9, 13
-MunchHistoryVC (right) - 11
-PastMunchDetailVC - 12
-MunchFeedVC (left) - 10
 
-#VIEWS
-PastMunchTableViewCell
-FeedMunchTableViewCell
-TimePeriodTableViewCell
+- MunchTabBarController
+- CurrentMunchVC (center) - 1, 8, 9, 13
+- MunchHistoryVC (right) - 11
+- PastMunchDetailVC - 12
+- MunchFeedVC (left) - 10
 
-#MODELS
-User
-user_id
-name
-email
-phone
-food_preferences (array)
-time_availability (array of time periods)
-day, start time, end time
-past_munches (array of names, user_ids)
-current_munch: munch_id (or null)
-Munch
-munch_id
-users (array of user_ids)
-date/time
-location
-status (scheduled, completed, cancelled)
-OutgoingRequest
-request_id
-user_id
-budget
-time_of_request
+# VIEWS
 
-#HELPERS
-MatchingHelper
-match new request with any outgoing requests on the server
+- PastMunchTableViewCell
+- FeedMunchTableViewCell
+- TimePeriodTableViewCell
 
-#SERVICES
-UserService
-createUser(data)
-infoForUser(user)
-MunchService
-upcomingMunchForUser(user)
-createMunch([requests])
-cancelMunch(user, munch)
-RequestService
-createRequest(data) → look through all outgoing request and choose most recent that can be matched
-updateRequestStatus(status, request)
-YelpService
-getFoodPlaceWithPreferences(data)
+# MODELS
 
-#MILESTONES
+- User
+   - user_id
+   - name
+   - email
+   - phone
+   - food_preferences (array)
+   - time_availability (array of time periods)
+   - day, start time, end time
+   - past_munches (array of names, user_ids)
+   - current_munch: munch_id (or null)
+- Munch
+   - munch_id
+   - users (array of user_ids)
+   - date/time
+   - location
+   - status (scheduled, completed, cancelled)
+- OutgoingRequest
+   - request_id
+   - user_id
+   - budget
+   - time_of_request
+
+# HELPERS
+
+- MatchingHelper
+   - match new request with any outgoing requests on the server
+
+# SERVICES
+
+- UserService
+   - createUser(data)
+   - infoForUser(user)
+- MunchService
+   - upcomingMunchForUser(user)
+   - createMunch([requests])
+   - cancelMunch(user, munch)
+- RequestService
+   - createRequest(data) → look through all outgoing request and choose most recent that can be matched
+   - updateRequestStatus(status, request)
+- YelpService
+   - getFoodPlaceWithPreferences(data)
+
+# MILESTONES
+
 (setup)
+
 - [ ] Set up firebase (30m)
 - [ ] Install libraries (30m)
 (start on login flow)
@@ -107,7 +123,9 @@ getFoodPlaceWithPreferences(data)
 - [ ] Persist user (1h) 
 	- [ ] refresh memory on userDefaults (15m)
 	- [ ] implement (45m)
+
 (logic for requests)
+
 - [ ] Request model (15m)
 - [ ] Request service (1.5h)
 	- [ ] refresh memory (30m)
@@ -121,6 +139,7 @@ getFoodPlaceWithPreferences(data)
 - [ ] Upcoming munch screen (1.5h)
 	- [ ] storyboard (30m)
 	- [ ] logic (1h)
+
 
 
 (optimization - do later)
