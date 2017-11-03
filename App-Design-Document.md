@@ -103,9 +103,11 @@ Main screens
 
 (setup)
 
-- [ ] Set up firebase (30m)
-- [ ] Install libraries (30m)
+- [x] Set up firebase (30m)
+- [x] Install libraries (30m)
+
 (start on login flow)
+
 - [ ] Food preferences screen (1h)
 - [ ] Spontaneity screen (15m)
 - [ ] Budget screen (15m)
