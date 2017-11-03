@@ -147,9 +147,9 @@ Firebase structure
 
 (start on login flow)
 
-- [ ] Food preferences screen (1h)
-- [ ] Spontaneity screen (15m)
+- [x] Food preferences screen (1h)
 - [ ] Budget screen (15m)
+- [ ] Spontaneity screen (15m)
 - [ ] Login screen (2h)
 	- [ ] refresh memory (30m)
 	- [ ] implement basics (30m)
