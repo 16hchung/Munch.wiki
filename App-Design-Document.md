@@ -108,12 +108,13 @@ Firebase structure
    - date/time
    - location
    - status (scheduled, completed, cancelled)
-- OutgoingRequest
+- outgoing_requests
    - request_id
    - user_id
    - budget
    - time_of_request
-- OutgoingRequestTimeslots
+   - is_spontaneous
+- outgoing_request_timeslots
    - timeslot
       - user_id: bool (if they're available during that time or not)
 
